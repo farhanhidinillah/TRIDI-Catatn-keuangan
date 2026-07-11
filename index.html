@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRIDI - Catatan Keuangan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>TRIDI</h1>
+    <p class="subtitle">Catatan Keuangan Pribadi</p>
+  </header>
+
+  <main>
+    <section class="summary">
+      <div class="card income">
+        <span class="label">Pemasukan</span>
+        <span class="value" id="totalIncome">Rp 0</span>
+      </div>
+      <div class="card expense">
+        <span class="label">Pengeluaran</span>
+        <span class="value" id="totalExpense">Rp 0</span>
+      </div>
+      <div class="card balance">
+        <span class="label">Saldo</span>
+        <span class="value" id="balance">Rp 0</span>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h2>Tambah Transaksi</h2>
+      <form id="transactionForm">
+        <div class="row">
+          <input type="text" id="description" placeholder="Deskripsi" required />
+          <input type="number" id="amount" placeholder="Jumlah (Rp)" min="0" step="any" required />
+        </div>
+        <div class="row">
+          <select id="type">
+            <option value="income">Pemasukan</option>
+            <option value="expense">Pengeluaran</option>
+          </select>
+          <input type="date" id="date" required />
+          <button type="submit">Simpan</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <h2>Riwayat Transaksi</h2>
+      <ul id="transactionList"></ul>
+      <p id="emptyState" class="empty">Belum ada transaksi.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> TRIDI - Catatan Keuangan</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
